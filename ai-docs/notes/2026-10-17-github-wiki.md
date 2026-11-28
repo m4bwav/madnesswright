@@ -95,7 +95,7 @@ None fixed here (the run was told not to edit README, CHANGELOG, skills or HANDO
 3. `wikiwright.py outputs <wiki dir> <new>.out.txt --address ''`, `wikiwright.py snippets <wiki dir> ai-docs/notes/2026-10-17-wiki-verify.py`, `wikiwright.py check <wiki dir> --version X.Y.Z`, and everwrite `tells.py --wiki <wiki dir>/*.md`.
 4. Commit, push, `wikiwright.py live m4bwav/madnesswright <wiki dir>`. Pages that name the version or the release: Home ("About these pages", release date), Getting-Started (`gh release download v0.1.1`, zip name, size and SHA-256), Mods-and-MadCards ("The Types the 0.1.1 references list"), The-Helper (the 0.1.1 zip), Versions (table and section), Development (tag clone, the budget's yellow rows, "How this wiki was checked"), _Footer.
 
-Related: see also [../HANDOFF.md](../HANDOFF.md), [../log.md](../log.md), [2026-10-17-real-game-loader.md](2026-10-17-real-game-loader.md).
+Related: see also [../HANDOFF.md](../HANDOFF.md), [../log.md](../log/), [2026-10-17-real-game-loader.md](2026-10-17-real-game-loader.md).
 
 ## Update for 0.1.7 (2026-10-22)
 
