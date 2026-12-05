@@ -132,7 +132,7 @@ Source-code-confirmed, unverified in game.
 
 ## Traverse: write a private field (item 47; source code)
 
-`Traverse.Create(__instance).Field("fieldName").SetValue(value)` sets a private field from a Postfix without a publicizer. Example in game-recipes.md, "Playground lists and difficulty".
+`Traverse.Create(__instance).Field("fieldName").SetValue(value)` sets a private field from a Postfix without a publicizer. Example in [game-recipes-levels.md](game-recipes-levels.md), "Playground lists and difficulty".
 
 ## Loading extra files from every enabled mod (2026-11-12d harvest, item 58; NEMLegacy source, known stale)
 

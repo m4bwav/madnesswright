@@ -1,6 +1,6 @@
 ---
 name: madnesswright-scenes
-description: "Make, fix or debug a level, map or stage for MADNESS: Project Nexus. The game has no in-game editor: levels are built in the official SceneTools Unity project (Unity 2019.2.6f1): Playground scenes (_PG), rooms from Room_Layout, floors, waypoints, doors, cover, lockers, spawners, zones, blockers, the Event System, custom stages, campaigns, cutscenes and Arena Siege or Infiltration stages, exported as .sobj. Lints a scene against the official rules (mpn.py scene-lint), plans encounters and waves, and runs the build-deploy-playtest loop. Use whenever the user asks to 'make a level', 'build a map', 'custom stage', 'Playground scene', 'arena map', 'custom campaign', 'level editor', 'my scene or Playground map doesn't show up', 'I built the sobj', 'enemies don't path', 'design the waves', or names SceneTools, .sobj, Room_Layout or Squad Spawner. Level requests start here, not in madnesswright. MadCards and mod setup are madnesswright; models and code are madnesswright-modtools."
+description: "Make, fix or debug a level, map or stage for MADNESS: Project Nexus. No in-game editor: levels are built in the official SceneTools Unity project (2019.2.6f1) as Playground scenes (_PG), custom stages, campaigns, cutscenes or Arena Siege and Infiltration stages, exported as .sobj. Lints a scene (mpn.py scene-lint), plans encounters and waves, runs the build-deploy-playtest loop. Use on 'make a level', 'build a map', 'custom stage', 'Playground scene', 'arena map', 'custom campaign', 'level editor', 'my Playground map doesn't show up', 'I built the sobj', 'enemies don't path', 'design the waves', or SceneTools, .sobj, Room_Layout, Squad Spawner. MadCards and mod setup are madnesswright; models and code are madnesswright-modtools."
 ---
 
 # MADNESS: Project Nexus levels (SceneTools)
@@ -32,9 +32,7 @@ Card fields for stages, campaigns, cutscenes, events and missions: [references/s
 
 ## Step 3: block out the room
 
-Follow [references/scenetools-rules.md](references/scenetools-rules.md) (objects, layers, hard rules). The order that avoids most rework:
-
-0. Recreating a map from a video: build the room table from frames, not from a written summary (a pasted summary of NEXUS: HANK RAID was mostly invented). Pull the video at 480 to 720p (`uvx yt-dlp -S res:720`), make contact sheets (`ffmpeg -vf fps=1/4,tile=4x6`) and keep full-size frames per room to check renders against (L-20261111-10 `rooms-from-frames`).
+Follow [references/scenetools-rules.md](references/scenetools-rules.md) (objects, layers, hard rules; spawners and beta objects in [references/spawners-and-beta.md](references/spawners-and-beta.md); a map from a video in [references/build-recipes.md](references/build-recipes.md)). The order that avoids most rework:
 
 1. New scene; delete Main Camera and Directional Light. Drag in `Room_Layout`; click SYNCH VISUALS (makes the Dev_Cam). Never rotate a room.
 2. Geometry from primitives first: floor (Tag Floor, Layer Terrain, Static), back walls Terrain, foreground pieces TerrainObstacle, the camera-side wall TerrainInvis or no renderer, an invisible ceiling collider. Stop the floor at the back wall: a floor running on behind it can let characters teleport behind the wall (a community author, from experience; the cause is inferred). Hide the void around the room with a "bib" of Room_Cutaway quads (references/scenetools-rules.md, "Hiding the void"). Materials on the game's `Madness/Terrain - General` shader, not Standard, and solid-looking props get colliders (L-20261111-6). Tiling textures, modelled props (OBJ imports 1:1) and film-frame cameras: [references/textures-and-props.md](references/textures-and-props.md). Stairs need an invisible Interactive-layer ramp. A balcony or second floor (no step-up, AI drop links, waypoint snap, PathBlock edges): [references/raised-floors.md](references/raised-floors.md), unverified in play.
@@ -53,10 +51,9 @@ Weapons: set them on the markers (`Held_R`/`Held_L`, clear the card's defaults).
 1. Save the scene (Ctrl+S); Unity writes it as text YAML. Run `MPN scene-lint <path/to/Scene.unity>`. Its JSON lists rule ids (S01 to S13) with the fix; fix every error, read warnings to the user. It checks the scene file only: it cannot see in-game behaviour, pathing or event logic.
 2. Give the scene an Asset Label (bottom of the Inspector with the scene asset selected). Scenes and prefabs cannot share a bundle.
 3. Build: menu Madness, AssetBundle, `>> Build (Compressed) *RECOMMENDED*` (the menu's own advice; the 2024 doc says compressed loads slower, so offer Uncompressed when load time matters). Output: `LocalLow/Gibbing Tree/Madness Project Nexus SceneTools/SceneObjs/<label>.sobj`; `MPN where` lists the newest under `tool_outputs.scenetools`. Unity's Console shows "Exported Successfully" or a warning that a bundle had no scene.
-4. Before building a generated room, check overlaps: wall filler must not cross a door, window or sign, and no prop may stand in a door opening. Dump each room's renderer bounds to JSON and run polywright's `pw.py overlaps <room>.json` (L-20261111-7 `wall-filler-crosses-doors`). For the look, render the rooms and have artwright-judge score them against the reference frames.
-5. Copy the `.sobj` into the mod folder (with any Stage, Campaign, Event or Cutscene cards), then `MPN check-mod` and `MPN deploy`.
+4. Copy the `.sobj` into the mod folder (with any Stage, Campaign, Event or Cutscene cards), then `MPN check-mod` and `MPN deploy`.
 
-Headless build (verified 2026-11-10 in Unity 2019.2.6f1, used for every Nexus Prominence build since): an editor script's public static method opens the scene, runs SYNCH VISUALS by invoking the room inspector's private `ActivateRoomVisuals` through reflection, saves, then invokes `AssetBundle_Builder_Editor.Build_Compressed` (private static) the same way; run `Unity.exe -batchmode -projectPath <SceneTools> -executeMethod <Class>.<Method> -quit -logFile <file>` and read the log for errors (example: examples/NexusProminence/Editor/NexusBatch.cs).
+Recreating a map from a video, overlap checks for generated rooms, and the headless (batchmode) build: [references/build-recipes.md](references/build-recipes.md).
 
 ## Step 6: playtest and iterate
 

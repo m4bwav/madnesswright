@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261205-1 · 2026-12-05 · shorter description; Step 6 to references/workshop.md
+- because: user request (token budget clean-up; scripts/budget.py rated these yellow)
+- files: SKILL.md (description, Step 6); references/workshop.md (new)
+- Description 1000 to 644 characters with the same triggers and boundaries (tokenwright-catalog `tidy.py check`). Step 6 text moved verbatim; SKILL.md keeps the change-notes and credentials rules and a pointer.
+
 ### C-20261116-3 · 2026-11-16 · scene-lint S24 by world height
 - because: user request (Nexus Prominence build zzj: S24 reported nothing on a map with three walkable decks, since local Y > 1 never holds for a deck under its room)
 - files: scripts/staging.py (raised_floor_check), tests/test_mpn.py (RaisedFloorCheck)

@@ -2,6 +2,14 @@
 
 Plugin versions. Skill-level changes and their reasons are in each skill's own CHANGELOG.md.
 
+## 1.0.17 · 2026-12-05
+
+- Smaller always-loaded footprint: descriptions cut (madnesswright 1000 to 644 characters, madnesswright-scenes 986 to 738, madnesswright-modtools 963 to 723) with the same trigger phrases and boundaries.
+- madnesswright: Step 6 (Workshop sharing) moved to references/workshop.md; SKILL.md keeps the change-notes rule and a pointer.
+- madnesswright-scenes: the map-from-video recipe, generated-room overlap check and headless build moved to references/build-recipes.md; spawner and beta-object sections of scenetools-rules.md moved to references/spawners-and-beta.md.
+- madnesswright-modtools: level, Playground-list and enemy-arrival recipes split from game-recipes.md into references/game-recipes-levels.md.
+- Older skill CHANGELOG entries (scenes to 2026-11-14, modtools to 2026-10-23) moved to ai-docs/archive/.
+
 ## 1.0.16 · 2026-11-19
 
 - madnesswright-modtools: `decomp.py text` finds string literals (a UI label, a log line) with their enclosing method, so a Harmony target can be found by what the player sees.
