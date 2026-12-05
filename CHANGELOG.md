@@ -2,6 +2,10 @@
 
 Plugin versions. Skill-level changes and their reasons are in each skill's own CHANGELOG.md.
 
+## 1.0.18 · 2026-12-05
+
+- The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 350, yellow 575, 278 KB today). Raw installed size, tracked repository size and the largest file under skills/, and the largest script's tokens are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.
+
 ## 1.0.17 · 2026-12-05
 
 - Smaller always-loaded footprint: descriptions cut (madnesswright 1000 to 644 characters, madnesswright-scenes 986 to 738, madnesswright-modtools 963 to 723) with the same trigger phrases and boundaries.
