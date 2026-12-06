@@ -50,6 +50,8 @@ Project Nexus (GIBBING TREE, LLC, Steam app 488860) has real mod support. There 
 
 ## Install
 
+New to this? Start with [Getting started](https://github.com/m4bwav/madnesswright/wiki/Getting-Started).
+
 Claude Code:
 
 ```
@@ -59,7 +61,7 @@ Claude Code:
 
 Other agents: copy the folders under `skills/` into the agent's skills folder (`.agents/skills/` or `.claude/skills/`).
 
-You install Unity 2019.2.6f1, the SceneTools and ModTools projects (from https://github.com/MPN-Modders), a decompiler, and any Workshop uploader yourself. The skills never install software, and they never handle Steam credentials.
+You install [Python 3.9 or later](https://github.com/m4bwav/madnesswright/wiki/Install-Python), [Unity 2019.2.6f1](https://github.com/m4bwav/madnesswright/wiki/Install-Unity), the SceneTools and ModTools projects (from https://github.com/MPN-Modders), [a decompiler and the .NET SDK](https://github.com/m4bwav/madnesswright/wiki/Install-DotNet), and any Workshop uploader yourself. The skills never install software, and they never handle Steam credentials.
 
 ## What 1.0 means
 
