@@ -2,7 +2,7 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Topic: MADNESS: Project Nexus official modding: releasebeta branch, mod folders, info.txt, MadCards, enabling, mods.txt, Steam Workshop sharing, legacy routes. Tier `moderate`. Last refresh 2026-10-17; next due 2026-11-16.
+Topic: MADNESS: Project Nexus official modding: releasebeta branch, mod folders, info.txt, MadCards, enabling, mods.txt, Steam Workshop sharing, legacy routes. Tier `moderate`. Last refresh 2026-12-21; next due date in `evergreen.json`.
 
 ## Current understanding
 
@@ -16,7 +16,8 @@ Topic: MADNESS: Project Nexus official modding: releasebeta branch, mod folders,
 
 ## Open questions
 
-- Is modding still releasebeta-only after v1.10.a? (Steam thread "Are mods allowed outside of beta yet?", 2026-10-11, unread)
+- Why do some subscribed Workshop items never appear in the mod list on `releasebeta`? (Steam threads, 2026-12-11, unresolved; R-20261221-1)
+- Resolved 2026-10-17 (R-20261017-9): modding is still releasebeta-only in v1.11.a; no newer release build as of 2026-12-21.
 - Resolved 2026-10-17 (R-20261017-9): Player.log path; the game ships `0Harmony.dll` 2.4.2.
 - Data path inside the Proton prefix on Steam Deck.
 - Resolved 2026-10-17 (R-20261017-9): the log is `Mods/mods.log` with fixed line shapes (`> (n) [LOCAL] <dir>`, `> FAILED:`, `APPLIED HARMONY PATCH:`); `mpn.py log` parses them. Still to see one written by a real Beta launch.
@@ -29,6 +30,7 @@ Subject:
 
 - Steam News API, the real changelog (the store's news page renders empty to fetchers): `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=488860&count=25&maxlength=0&feeds=steam_community_announcements`; page back with `enddate=<unix>`. Look for "beta", "modding", "SceneTools", "ModTools", "Workshop", version numbers.
 - The official Google Docs as text: `https://docs.google.com/document/d/<id>/export?format=txt` (follow the 307 redirect) for the Modding Overview `1f_RbQGE45CY8no6mFuVGTaOTF7XnaK7yq5tJXty_JSA`, SceneTools Overview `1-fchWz0-kYVMUwZcM1RIST8VmWlQ-SmjcuSe2qz9EJI`, Event System `1aLz0hngXuPbw2UbXwU6yontyCwL7mzKk789GHfMTzJM`, Master Doc `1fgcDNarKoSe3I8CwaciqVxovZZJQlNQwTRUWRmvslN4`; diff against the last copy.
+- Branch build ids without a login: `https://api.steamcmd.net/v1/info/488860` (`depots.branches`; a third-party mirror of Steam app info), compared with the volatile claim.
 - GitHub API: `https://api.github.com/repos/MPN-Modders/MPN_SceneTools/commits` and `.../MPN_ModTools/commits` since the last check; `https://api.github.com/orgs/MPN-Modders/repos` for new repos.
 - `"Madness Project Nexus" modding OR mod OR SceneTools <month> <year>`
 - Official forums: Steam discussions `https://steamcommunity.com/app/488860/discussions/0/` and Workshop discussions `https://steamcommunity.com/workshop/discussions/?appid=488860`; announcements `https://steamcommunity.com/app/488860/eventcomments/`. The Discord (`discord.com/invite/projectnexus`) is not readable by fetchers; ask the user for pinned modding posts when a claim depends on it. Steam returns 429 to fast fetches: space them out or use fetchwright.
@@ -57,6 +59,13 @@ Best sources (primary first): Steam News API; the official Google Docs; github.c
 ## Findings log
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
+
+### R-20261221-1 · 2026-12-21 · No new build; MadCard Maker moved to Discord
+- Summary: Both branches are unchanged since 2026-09-29 (public 25615280, releasebeta 25615196, Beta v2.20.a); the newest announced beta is still v2.19.a and the only news since is the 2026-10-09 plushie post. No commits in the MPN-Modders repositories since 2026-09-02. The Master Doc now says MadCard Maker is hosted in `#mod-changelogs` on the Discord because Google flags the file. Two players (2026-12-11) subscribed to items on `releasebeta` and saw none in the mod list; one reply asked about disk space, no fix confirmed. A third (2026-12-19) reports a loading-screen hang after installing clothing mods, cause unknown. Tooling: nothing new for this game. Practice: nothing new. Testing: nothing new; Unity's LogAssert and batch-mode smoke tests need the Editor, not a shipped game.
+- Track: subject
+- Sources: https://api.steamcmd.net/v1/info/488860 (branch build ids); Steam News API; GitHub commits API; the Master Doc as text; https://steamcommunity.com/workshop/discussions/18446744073709551615/572682981909723350/?appid=488860; https://steamcommunity.com/app/488860/discussions/0/4843149028235668795/; https://steamcommunity.com/app/488860/discussions/0/694281152060482535/
+- Magnitude: minor (0.2)
+- Applied: C-20261221-1
 
 ### R-20261018-2 · 2026-10-18 · Workshop upload route checked by a real upload
 - Summary: The beta's `Steam_WorkshopIntegration` only queries items (tags, visibility); no in-game uploader. MPN-Workshop-Uploader now lives at github.com/placenamehereig/MPN-Workshop-Uploader (MIT, release 1.1.0 of 2025-02-28, C# console, Facepunch.Steamworks, `SteamClient.Init(488860)`), asks its questions on the console, calls `Console.Clear()` (fails with redirected input) and rejects a content path without an extension. A Facepunch `Ugc.Editor` upload (`NewCommunityFile`, `WithContent(folder)`, `WithPreviewFile`, `WithTag`, `WithPublicVisibility`) through the logged-in Steam client published a Harmony mod as item 3822329165, visibility public, tags `scripts` and `playground` (lower-cased by Steam), with no Workshop agreement prompt.

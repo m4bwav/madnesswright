@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261221-1 · 2026-12-21 · where MadCard Maker is hosted; missing subscribed items
+- because: R-20261221-1
+- files: SKILL.md (Step 3), references/sources.md (Community), references/troubleshooting.md (item 2), RESEARCH.md (Open questions, Search plan)
+- The Master Doc no longer links the MCM download, so the skill points at the Discord channel. Troubleshooting gains a first check for a subscribed item that never shows up.
+
 ### C-20261205-1 · 2026-12-05 · shorter description; Step 6 to references/workshop.md
 - because: user request (token budget clean-up; scripts/budget.py rated these yellow)
 - files: SKILL.md (description, Step 6); references/workshop.md (new)

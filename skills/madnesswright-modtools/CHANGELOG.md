@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261221-1 · 2026-12-21 · pin Harmony 2.4.2; decompile strangers' DLLs with care
+- because: R-20261221-1
+- files: references/harmony.md (Project file, Tools), RESEARCH.md (Open questions, Search plan)
+- NuGet's newest Harmony is past the copy the game ships, and ILSpy 11.3's notes warn about decompiling untrusted code on Windows. SKILL.md unchanged.
+
 ### C-20261205-1 · 2026-12-05 · shorter description; game-recipes split
 - because: user request (token budget clean-up; scripts/budget.py rated these yellow)
 - files: SKILL.md (description, Step 5 pointer); references/game-recipes.md; references/game-recipes-levels.md (new); references/harmony.md (link)

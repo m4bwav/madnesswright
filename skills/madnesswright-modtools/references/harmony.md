@@ -68,7 +68,7 @@ namespace MyMpnMod
 </Project>
 ```
 
-The game ships `0Harmony.dll` 2.4.2.0 in `Managed/` (seen on build 25615280, even on the release branch): reference that copy with `Private=false`. Building without the game installed, reference the `Lib.Harmony` 2.4.2 NuGet package with `ExcludeAssets="runtime"` instead, so the game's own copy is used. Never ship game DLLs or decompiled code in a mod.
+The game ships `0Harmony.dll` 2.4.2.0 in `Managed/` (seen on build 25615280, even on the release branch): reference that copy with `Private=false`. Building without the game installed, reference the `Lib.Harmony` 2.4.2 NuGet package with `ExcludeAssets="runtime"` instead, so the game's own copy is used. Pin it: the game does not ship 2.4.3 or 3.0 rc. Never ship game DLLs or decompiled code in a mod.
 
 Other DLLs your mod needs go beside it: the game resolves a missing reference first from assemblies already loaded, then from `<AssemblyPath folder>/<name>.dll`. The loader counts every `.dll` under that folder and shows one club mark per DLL on the loading screen.
 
@@ -104,7 +104,7 @@ Changing who controls a character, or what an NPC is fighting, goes through the 
 
 ## Tools
 
-- ilspycmd (`dotnet tool install -g ilspycmd`) or ILSpy GUI; dnSpyEx for debugging.
+- ilspycmd (`dotnet tool install -g ilspycmd`) or ILSpy GUI; dnSpyEx for debugging. Install from GitHub or NuGet, never ilspy[.]dev (not theirs). For a stranger's mod DLL use 11.3 or later and decompile single types to text, not a whole project (its notes on untrusted code).
 - Optional MCP: mcilspy (PyPI, MIT, 2026-10-12), `claude mcp add ilspy -- python -m mcilspy.server`, gives search_methods, decompile_method and similar tools. The user installs it.
 - universal-modder (github.com/rehan-remade/universal-modder) has a general game-modding workflow (read-only recon, reversible lab, verify in the running game) but nothing specific to this game.
 
