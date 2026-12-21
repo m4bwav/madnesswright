@@ -2,6 +2,11 @@
 
 Plugin versions. Skill-level changes and their reasons are in each skill's own CHANGELOG.md.
 
+## 1.0.19 · 2026-12-21
+
+- madnesswright: MadCard Maker is now hosted on the Modding Discord, no longer linked from the Master Doc; troubleshooting covers a subscribed Workshop item that never appears in the mod list.
+- madnesswright-modtools: pin `Lib.Harmony` to the 2.4.2 the game ships (NuGet has moved to 2.4.3 and 3.0 release candidates); ILSpy 11.3's warning about decompiling untrusted DLLs on Windows.
+
 ## 1.0.18 · 2026-12-05
 
 - The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 350, yellow 575, 278 KB today). Raw installed size, tracked repository size and the largest file under skills/, and the largest script's tokens are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.

@@ -2,7 +2,7 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Topic: MADNESS: Project Nexus ModTools MadObjects (.mobj) and Harmony 2.4.2 assemblies loaded from info.txt. Tier `moderate`. Last refresh 2026-10-17; next due 2026-11-16.
+Topic: MADNESS: Project Nexus ModTools MadObjects (.mobj) and Harmony 2.4.2 assemblies loaded from info.txt. Tier `moderate`. Last refresh 2026-12-21; next due date in `evergreen.json`.
 
 ## Current understanding
 
@@ -15,6 +15,7 @@ Topic: MADNESS: Project Nexus ModTools MadObjects (.mobj) and Harmony 2.4.2 asse
 
 - Resolved 2026-10-17 (R-20261017-6): global namespace; 0Harmony.dll 2.4.2 ships.
 - Are Automatons moddable yet?
+- Will the game move to Harmony 3 once it is stable? (rc.11 on 2026-12-12)
 - Resolved 2026-10-17 (R-20261017-6): both. `Mods/mods.log` gets `! ERROR: Harmony Patch <id> Failed!` and Player.log the exception.
 
 ## Search plan
@@ -34,6 +35,7 @@ Tooling:
 - `"Madness Project Nexus" mod OR modding OR tool site:github.com <year>`; `path:SKILL.md "Project Nexus"` and `path:SKILL.md "MadCard"` on GitHub code search
 - `https://registry.modelcontextprotocol.io/v0/servers?search=unity` and `?search=ilspy` (decompile and runtime-inspection servers)
 - `"BepInEx" OR "Harmony" skill OR plugin OR "mcp server" <year> site:github.com`; check rehan-remade/universal-modder for an MPN field note
+- Upstream releases: `gh release list -R pardeike/Harmony` and `-R icsharpcode/ILSpy`, against the 2.4.2.0 the game ships
 - Supersession sweep: archive flags on MPN-Workshop-Uploader, mcilspy, universal-modder
 
 Practice:
@@ -53,6 +55,13 @@ Best sources (primary first): Steam News API; the official Google Docs; github.c
 ## Findings log
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
+
+### R-20261221-1 · 2026-12-21 · Harmony 3 release candidates and an ILSpy security release
+- Summary: No ModTools commits since 2026-04-07 and no new game build (madnesswright R-20261221-1); the Modding Overview still names Harmony 2.4.2. Upstream moved: Harmony 2.4.3 (2026-10-11) is NuGet's newest stable and 3.0.0 reached rc.11 (2026-12-12), so an unpinned `Lib.Harmony` reference no longer matches the game's 2.4.2.0. ILSpy and ilspycmd 11.3 (2026-12-12) fix security issues; the notes warn against whole-project decompilation of untrusted code on Windows and say the project does not own ilspy[.]dev. Tooling: mcilspy still 2026.10.12; the MCP registry returns nothing for "ilspy"; universal-modder is active and still has no notes for this game. Practice and testing: nothing new.
+- Track: tooling
+- Sources: https://github.com/pardeike/Harmony/releases, https://www.nuget.org/packages/Lib.Harmony, https://github.com/icsharpcode/ILSpy/releases/tag/v11.3, https://pypi.org/project/mcilspy/, https://github.com/MPN-Modders/MPN_ModTools/commits
+- Magnitude: minor (0.25). The mismatch with a 2.4.3 or 3.0 reference is inferred from the shipped version, not tested in game.
+- Applied: C-20261221-1
 
 ### R-20261120-1 · 2026-11-20 · Quiet refresh
 Quiet refresh: no MPN news or ModTools commits since 2026-10-17; unity-scope and UnityDevtools.Mcp noted (BepInEx/soft-debugger, untested). Sources: Steam News API 488860, GitHub commits API. m 0.15, applied: none.

@@ -2,7 +2,7 @@
 
 Findings that back [SKILL.md](SKILL.md). Changes they caused are logged in [CHANGELOG.md](CHANGELOG.md); procedural lessons live in [LEARNINGS.md](LEARNINGS.md); test runs and their evidence in [TESTS.md](TESTS.md); schedule and state in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Topic: MADNESS: Project Nexus level editing with the SceneTools Unity project: rooms, markers, proxies, Event System, stages, campaigns, arena stages, .sobj builds, encounter design and playtesting. Tier `moderate`. Last refresh 2026-10-17; next due 2026-11-16.
+Topic: MADNESS: Project Nexus level editing with the SceneTools Unity project: rooms, markers, proxies, Event System, stages, campaigns, arena stages, .sobj builds, encounter design and playtesting. Tier `moderate`. Last refresh 2026-12-21; next due date in `evergreen.json`.
 
 ## Current understanding
 
@@ -54,6 +54,13 @@ Best sources (primary first): Steam News API; the official Google Docs; github.c
 ## Findings log
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
+
+### R-20261221-1 · 2026-12-21 · Quiet refresh
+- Summary: Nothing changed. No SceneTools commits since 2026-09-02, no Steam news about levels since 2026-08-08, no new game build. The SceneTools Overview still says custom campaigns use Story rules (no Siege or Infiltration) and still names none of Boss Marker, Get-Out Zone, Object_Randomizer or GlobalIntDisplay. Tooling: nothing new for this game. Practice: nothing new. Testing: papers on judging levels by an agent playing through them (for example arXiv 2605.01783, seen in search results only) need a game the agent can drive, so they do not change the playtest step.
+- Track: subject
+- Sources: https://github.com/MPN-Modders/MPN_SceneTools/commits, Steam News API 488860, https://docs.google.com/document/d/1-fchWz0-kYVMUwZcM1RIST8VmWlQ-SmjcuSe2qz9EJI
+- Magnitude: minor (0.05)
+- Applied: none
 
 ### R-20261120-1 · 2026-11-20 · Quiet refresh
 Quiet refresh: no SceneTools commits or Steam news since 2026-10-17; Unity 6 YAML validation does not reach 2019.2. Sources: Steam News API 488860, GitHub commits API. m 0.1, applied: none.
