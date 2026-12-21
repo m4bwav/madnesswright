@@ -68,7 +68,7 @@ namespace MyMpnMod
 </Project>
 ```
 
-The game ships `0Harmony.dll` 2.4.2.0 in `Managed/` (seen on build 25615280, even on the release branch): reference that copy with `Private=false`. Building without the game installed, reference the `Lib.Harmony` 2.4.2 NuGet package with `ExcludeAssets="runtime"` instead, so the game's own copy is used. Pin it: the newer 2.4.3 and 3.0 rc are not what the game ships. Never ship game DLLs or decompiled code in a mod.
+The game ships `0Harmony.dll` 2.4.2.0 in `Managed/` (seen on build 25615280, even on the release branch): reference that copy with `Private=false`. Building without the game installed, reference the `Lib.Harmony` 2.4.2 NuGet package with `ExcludeAssets="runtime"` instead, so the game's own copy is used. Pin it: the game does not ship 2.4.3 or 3.0 rc. Never ship game DLLs or decompiled code in a mod.
 
 Other DLLs your mod needs go beside it: the game resolves a missing reference first from assemblies already loaded, then from `<AssemblyPath folder>/<name>.dll`. The loader counts every `.dll` under that folder and shows one club mark per DLL on the loading screen.
 
