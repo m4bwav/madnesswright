@@ -30,16 +30,6 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Scope: skill
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-11-11
 
-<!-- Example (delete once you have a real entry):
-### L-001 · 2026-10-17 · One-line lesson in plain words
-- Trigger: what happened, with dates or counts
-- Hypothesis: why
-- Rule: the shortest instruction that prevents the trigger
-- Evidence: C-20261017-1, T-20261017-1, confirmed 2026-10-17
-- Scope: skill | repo:<slug> | env:<name> | global
-- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-17
--->
-
 ## L-20261111-1 `stretch-cloned-rooms`
 - Trigger: every room cloned from the sample box looks the same square; a script resizes rooms
 - Rule: scale room meshes and colliders about one wall and move everything else (doors, cover, markers, lights, Border_*); the sample meshes are rotated -90 on X, so scale each local axis by the world axis it lines up with; call `Physics.SyncTransforms()` before reading collider bounds. Wide rooms pan, but see L-20261111-2 `camera-reaches-corners`.
