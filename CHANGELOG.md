@@ -2,6 +2,10 @@
 
 Plugin versions. Skill-level changes and their reasons are in each skill's own CHANGELOG.md.
 
+## 1.0.20 · 2026-12-22
+
+- madnesswright and madnesswright-modtools: `--help` explains the commands of `mpn.py` and `decomp.py`. A test fails when a command has no such line. Reason: `--help` is what an agent reads first, and it printed bare names there, so what a command does had to be guessed or read from the source.
+
 ## 1.0.19 · 2026-12-21
 
 - madnesswright: MadCard Maker is now hosted on the Modding Discord, no longer linked from the Master Doc; troubleshooting covers a subscribed Workshop item that never appears in the mod list.
