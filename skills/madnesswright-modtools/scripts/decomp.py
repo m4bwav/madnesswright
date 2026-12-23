@@ -179,14 +179,15 @@ def cmd_decompile(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Search a decompiled Assembly-CSharp (one JSON object out)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    d = sub.add_parser("decompile")
+    d = sub.add_parser("decompile", help="decompile an assembly with ilspycmd into a folder")
     d.add_argument("dll")
     d.add_argument("--out", required=True)
-    k = sub.add_parser("keys")
+    k = sub.add_parser("keys", help="every key the game reads: literals, rebindable defaults, button names")
     k.add_argument("dir")
     k.add_argument("--keys", help="comma-separated KeyCode names to check, e.g. F1,F2,U,Delete,CapsLock")
-    for name in ("find", "callers", "text"):
-        s = sub.add_parser(name)
+    for name, about in (("find", "where a type or member is declared"), ("callers", "where a member is called"),
+                        ("text", "string literals that hold a text, each with its method")):
+        s = sub.add_parser(name, help=about)
         s.add_argument("dir")
         s.add_argument("text" if name == "text" else "name")
         s.add_argument("--max", type=int, default=60)
