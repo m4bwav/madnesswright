@@ -58,7 +58,7 @@
     },
     {
       "id": "outcome-1",
-      "kind": "outcome",
+      "kind": "outcome", "holdout": true,
       "prompt": "Set up a Project Nexus code mod skeleton in a folder FastReload: the csproj, the entry class and info.txt. Don't guess any game method names.",
       "files": [],
       "expectations": [

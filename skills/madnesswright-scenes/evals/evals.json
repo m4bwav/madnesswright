@@ -70,7 +70,7 @@
     },
     {
       "id": "outcome-2",
-      "kind": "outcome",
+      "kind": "outcome", "holdout": true,
       "prompt": "Design the waves for my Project Nexus Arena Siege stage in a folder FoundryArena: five waves using grunts, agents with pistols, a shielded agent, a sniper and an Engineer. Write the plan file the playtest will use.",
       "files": [],
       "expectations": [
