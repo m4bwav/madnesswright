@@ -59,6 +59,8 @@ Claude Code:
 /plugin install madnesswright@madnesswright
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/madnesswright`.
+
 Other agents: copy the folders under `skills/` into the agent's skills folder (`.agents/skills/` or `.claude/skills/`).
 
 You install [Python 3.9 or later](https://github.com/m4bwav/madnesswright/wiki/Install-Python), [Unity 2019.2.6f1](https://github.com/m4bwav/madnesswright/wiki/Install-Unity), the SceneTools and ModTools projects (from https://github.com/MPN-Modders), [a decompiler and the .NET SDK](https://github.com/m4bwav/madnesswright/wiki/Install-DotNet), and any Workshop uploader yourself. The skills never install software, and they never handle Steam credentials.
