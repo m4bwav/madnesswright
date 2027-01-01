@@ -1,7 +1,7 @@
 ## installed
-madnesswright 0.1.7 from https://github.com/m4bwav/madnesswright/releases/download/v0.1.7/madnesswright-0.1.7.zip
-zip sha256 e756311ea67f9dd685d5d55bad1c14038281b8263efc880ac7b2f3e2ad7bc89e
-fixtures and development commands from a depth-1 clone of tag v0.1.7
+madnesswright 1.0.21 from https://github.com/m4bwav/madnesswright/releases/download/v1.0.21/madnesswright-1.0.21.zip
+zip sha256 922e6f5940fb2b4cd5180e1c0fab700d620bba1689255a6babb6469c1340562b
+fixtures and development commands from a depth-1 clone of tag v1.0.21
 Python 3.14.6 on Windows
 
 ## help
@@ -13,6 +13,17 @@ MADNESS: Project Nexus modding helper (one JSON object out)
 
 positional arguments:
   {where,backup,check-mod,deploy,log,scene-lint}
+    where               install, branch, build id, data, Mods and save
+                        folders, tool build outputs
+    backup              zip the game's data folder (saves, Mods, settings)
+    check-mod           lint a mod folder: info.txt, MadCards, bundles,
+                        assembly
+    deploy              check a mod folder, then copy it into the game's Mods
+                        folder
+    log                 game version, enabled list, and the problem lines of
+                        mods.log and Player.log
+    scene-lint          check a SceneTools scene against the official stage
+                        rules
 
 options:
   -h, --help            show this help message and exit
@@ -237,10 +248,10 @@ $ python mpn.py check-mod harmony-mod
 [exit 0]
 
 ## scene-lint-arena
-$ python mpn.py scene-lint scene-project/Assets/Scenes/Arena_PG.unity
+$ python mpn.py scene-lint arena-project/Assets/Scenes/Arena_PG.unity
 {
-  "scene": "scene-project\\Assets\\Scenes\\Arena_PG.unity",
-  "project": "scene-project",
+  "scene": "arena-project\\Assets\\Scenes\\Arena_PG.unity",
+  "project": "arena-project",
   "errors": [
     "S01 every scene needs exactly one Player_Start; found 0",
     "S05 Zone_Camera must be parented to its room's Waypoints object or it is not detected; parent is Characters"
@@ -253,6 +264,13 @@ $ python mpn.py scene-lint scene-project/Assets/Scenes/Arena_PG.unity
       "Zone_Camera": 1
     },
     "rooms": 1,
+    "narrow_gaps": {
+      "solids": 0,
+      "player_width": 1.6,
+      "pairs": 0,
+      "worst": []
+    },
+    "toggled_animators": [],
     "floors_tagged": 1,
     "lights_in_scene_file": 0,
     "asset_label": "arena_pg",
@@ -279,6 +297,13 @@ $ python mpn.py scene-lint scene-project/Assets/Scenes/Warehouse_PG.unity
       "Zone_Camera": 1
     },
     "rooms": 1,
+    "narrow_gaps": {
+      "solids": 0,
+      "player_width": 1.6,
+      "pairs": 0,
+      "worst": []
+    },
+    "toggled_animators": [],
     "floors_tagged": 1,
     "lights_in_scene_file": 0,
     "asset_label": null,
@@ -305,6 +330,13 @@ $ python mpn.py --strict scene-lint scene-project/Assets/Scenes/Warehouse_PG.uni
       "Zone_Camera": 1
     },
     "rooms": 1,
+    "narrow_gaps": {
+      "solids": 0,
+      "player_width": 1.6,
+      "pairs": 0,
+      "worst": []
+    },
+    "toggled_animators": [],
     "floors_tagged": 1,
     "lights_in_scene_file": 0,
     "asset_label": null,
@@ -708,21 +740,23 @@ ok: 3 skills, companions, manifests, links and text guards
 
 ## dev-test-mpn
 $ python tests/test_mpn.py
-..........................
+.....................................................................................
 ----------------------------------------------------------------------
-Ran 26 tests in <s>s
+Ran 85 tests in <s>s
 
 OK
 [exit 0]
 
 ## dev-budget
 $ python scripts/budget.py
-largest description characters (always loaded; spec limit 1,024)       1000  green<=950   yellow<=1024  yellow madnesswright
-all descriptions tokens together (always loaded)                        737  green<=1200  yellow<=1600  green  3 skills
-largest SKILL.md tokens (loaded on every use)                          2429  green<=2500  yellow<=3500  green  madnesswright
-largest reference tokens (loaded on demand)                            2428  green<=3500  yellow<=5000  green  madnesswright-modtools/harmony.md
-largest script tokens (run, read only when debugging)                  9500  green<=9000  yellow<=12000 yellow madnesswright/mpn.py
-installed skills folder KB                                              211  green<=200   yellow<=400   yellow
-tracked repository KB                                                  1433  green<=512   yellow<=1536  yellow
-budget: YELLOW
+largest description characters (always loaded; spec limit 1,024)        738  green<=950   yellow<=1024  green  madnesswright-scenes
+all descriptions tokens together (always loaded)                        526  green<=1200  yellow<=1600  green  3 skills
+largest SKILL.md tokens (loaded on every use)                          2430  green<=2500  yellow<=3500  green  madnesswright-scenes
+largest reference tokens (loaded on demand)                            3498  green<=3500  yellow<=5000  green  madnesswright-modtools/harmony.md
+readable markdown in skills/, KB (evals and fixtures excluded)          284  green<=350   yellow<=575   green  
+installed skills folder KB (info: scripts run, not read)                399  green<=5120  yellow<=5120  info   
+tracked repository KB (info)                                           1417  green<=20480 yellow<=20480 info   
+largest file under skills/ KB (info)                                     46  green<=1024  yellow<=1024  info   madnesswright/scripts/mpn.py
+largest script tokens (info: run, read only when debugging)           11887  green<=262144 yellow<=262144 info   madnesswright/mpn.py
+budget: GREEN
 [exit 0]
