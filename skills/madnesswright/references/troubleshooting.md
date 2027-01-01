@@ -12,7 +12,8 @@ Work down the list; stop at the first fix. Run `mpn.py where`, `check-mod` and `
 7. **Stage dropped or cannot be played.** The game rejects stages with no valid `SceneName` or no `RequiredCharacters` (madnesswright-scenes).
 8. **Assembly mod does nothing.** `mods.log` shows `APPLIED HARMONY PATCH: <id>` on success and `! ERROR: Harmony Patch <id> Failed!` on failure; Player.log carries the exception. `AssemblyPath` is relative to the mod folder (`HARMONY FAIL: Path ... not found.`); `EntryType` is the class's full name (`FAIL: Entrypoint "..." Not Found` or `does not implement IModEntrypoint`); an exception in `Initialize()` rolls the patches back (madnesswright-modtools).
 9. **Broke after a game update.** Old 1.08-era mods (Not Enough Madness, DLL swaps) are defunct on the Workshop-era beta. Re-verify game files in Steam and use the official route.
-10. **Still stuck.** Post the `mods.log` lines for the mod in the MADNESS: Project Nexus Modding Discord or the game's Steam discussions (links in sources.md).
+10. **Crashes with many mods on, and no log line names one.** Switch half of the suspects off and leave all the others on: if the crash is gone, a guilty one is in the half that is off, else in the other half; go on with that half. Trying each half alone goes wrong when two mods only crash together. Keep a library on while a mod that needs it is on. With modwright installed, `mw.py culprit <file> --mods list.txt` keeps the count and names the pair. Test in a new career, after `mpn.py backup`.
+11. **Still stuck.** Post the `mods.log` lines for the mod in the MADNESS: Project Nexus Modding Discord or the game's Steam discussions (links in sources.md).
 
 Log locations (Windows), all under `%USERPROFILE%\AppData\LocalLow\Gibbing Tree\Madness Project Nexus\` (seen on 2026-10-17):
 

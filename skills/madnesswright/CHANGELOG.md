@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270101-1 · 2027-01-01 · which of many mods crashes the game
+- because: simulated on the mod lists of 25 public modpacks (modwright R-20270101-1): trying the halves alone names an innocent mod for 83 to 95% of the pairs that only crash together; half off and the rest on found a guilty one every time
+- files: references/troubleshooting.md (item 10)
+- The list had no step for a crash with many mods on. Not yet tried on a crash in this game.
+
 ### C-20261221-1 · 2026-12-21 · where MadCard Maker is hosted; missing subscribed items
 - because: R-20261221-1
 - files: SKILL.md (Step 3), references/sources.md (Community), references/troubleshooting.md (item 2), RESEARCH.md (Open questions, Search plan)

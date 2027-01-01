@@ -2,6 +2,10 @@
 
 Plugin versions. Skill-level changes and their reasons are in each skill's own CHANGELOG.md.
 
+## 1.0.21 · 2027-01-01
+
+- madnesswright: troubleshooting says how to find the mod, or the two mods, that crash the game when no log line names one.
+
 ## 1.0.20 · 2026-12-22
 
 - madnesswright and madnesswright-modtools: `--help` explains the commands of `mpn.py` and `decomp.py`. A test fails when a command has no such line. Reason: `--help` is what an agent reads first, and it printed bare names there, so what a command does had to be guessed or read from the source.
