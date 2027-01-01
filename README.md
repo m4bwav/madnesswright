@@ -46,7 +46,11 @@ Project Nexus (GIBBING TREE, LLC, Steam app 488860) has real mod support. There 
 | `check-mod <dir>` | Lints a mod folder: `info.txt`, curly quotes, strict `.json` against `.txt` shorthand, Filename and Type on every card, the assembly path, Workshop-id dependencies |
 | `deploy <dir> [--force]` | Checks the mod, then copies it into the game's Mods folder |
 | `log` | Reports the build, the enabled list, loaded mods and applied Harmony patches, and the problem lines and tail of `mods.log` and `Player.log` |
-| `scene-lint <Scene.unity>` | Checks a SceneTools scene against the official docs' rules (S01-S13) and the toolkit's own (S14-S21: door parenting, unused spawn doors, shared ambient light, placeholder box share, same-fight staging, frozen snipers, the sample wall mesh still drawn); `info` reports light arc, enemy staging and totals with backup |
+| `scene-lint <Scene.unity>` | Checks a SceneTools scene against the official docs' rules (S01-S13) and the toolkit's own (S14-S31: unused spawn doors, rooms lit alike, every enemy standing the same way, squads a player outruns, flat maps, raised floors and slopes without a ramp, flickering faces, gaps nobody fits through, spikes that never hurt); `info` counts solid pieces and enemies per room |
+
+`skills/madnesswright-modtools/scripts/decomp.py` searches a decompiled copy of the game's code: `keys`, `find`, `callers`, and `text`, which finds a patch target by a label or log line the player sees.
+
+When many mods are on and the game crashes, the [troubleshooting page](https://github.com/m4bwav/madnesswright/wiki/Troubleshooting) says how to find the one, or the two, that do it.
 
 ## Install
 
@@ -67,7 +71,7 @@ You install [Python 3.9 or later](https://github.com/m4bwav/madnesswright/wiki/I
 
 ## What 1.0 means
 
-1.0.0 (2026-11-14) marks the toolkit as complete for its three jobs: mod folders and MadCards, SceneTools levels, and Harmony code. Proven in game: deploying and enabling mods, the mod log, Harmony loading (Director), and a SceneTools map built, uploaded and played (Nexus Prominence build zj). **Unverified in game** (proven only by the linters, editor renders and the decompiled game): scene-lint S17-S21 and what they claim the player sees; code-built OBJ props and hidden sample walls drawing in the game's asset bundle; door-squad and SpawnFromDoor arrival timing from game-recipes; the ambient colour grades as the game renders them. Each stays marked unverified in its skill until a playtest confirms it.
+1.0.0 (2026-11-14) marks the toolkit as complete for its three jobs: mod folders and MadCards, SceneTools levels, and Harmony code. Proven in game: deploying and enabling mods, the mod log, Harmony loading (Director), and a SceneTools map built, uploaded and played (Nexus Prominence build zj). **Unverified in game** (proven only by the linters, editor renders and the decompiled game): scene-lint S17-S27 and what they claim the player sees; code-built OBJ props and hidden sample walls drawing in the game's asset bundle; door-squad and SpawnFromDoor arrival timing from game-recipes; the ambient colour grades as the game renders them. Each stays marked unverified in its skill until a playtest confirms it.
 
 ## Limits
 
